@@ -1,0 +1,5 @@
+vendor/
+templates_c/*
+cache/*
+!templates_c/.gitkeep
+!cache/.gitkeep
