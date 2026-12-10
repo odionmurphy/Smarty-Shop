@@ -13,7 +13,7 @@ RUN apt-get update \
         /etc/apache2/sites-available/*.conf \
         /etc/apache2/apache2.conf \
         /etc/apache2/conf-available/*.conf \
-    && printf 'session.save_path="/tmp"\n' > /usr/local/etc/php/conf.d/vercel.ini
+    && printf 'session.save_path="/tmp"\ndisplay_errors=Off\nlog_errors=On\n' > /usr/local/etc/php/conf.d/vercel.ini
 
 COPY . .
 
