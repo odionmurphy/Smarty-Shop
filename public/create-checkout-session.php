@@ -136,7 +136,7 @@ try {
     $stripe = new StripeClient($stripeSecret);
     $session = $stripe->checkout->sessions->create([
         'mode' => 'payment',
-        'payment_method_types' => ['card'],
+        'allowed_payment_method_types' => ['card'],
         'line_items' => $lineItems,
         'customer_email' => (string) $_SESSION['user_email'],
         'client_reference_id' => (string) $_SESSION['user_id'],
