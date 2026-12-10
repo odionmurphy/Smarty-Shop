@@ -1,53 +1,37 @@
-# MiniShop (Smarty version)
+# ShopLaser
 
-Practice project: the MiniShop rebuilt with PHP + Smarty templates.
+German-language example shop built with PHP and Smarty. Product prices, product variants, sizes, and stock are illustrative. Accounts and pending/paid order records use MySQL; payment is deliberately limited to Stripe test mode. No order is shipped or fulfilled.
 
-## Run it
+## Run the storefront
 
 ```bash
-cd minishop-smarty
 composer install
 php -S localhost:8000 -t public
 ```
 
-Open http://localhost:8000
+Open http://localhost:8000. Browsing and the local cart work without database setup; account and checkout routes require the setup below.
 
-## Structure
+## Account and test checkout setup
 
-```
-public/
-  index.php      PHP "kitchen": prepares data, assign() hands it to Smarty
-  style.css      same CSS as the plain version (+ .badge)
-  app.js         cart counter only (cards are rendered by Smarty now)
-templates/
-  base/          the "parent" template (like JTL's NOVA)
-    layout.tpl       page skeleton with {block} sections
-    index.tpl        {extends layout.tpl}, fills the content block, {foreach} over products
-    snippets/product_card.tpl   one product card
-  child/         the "child" template (like your own JTL child template)
-    snippets/product_card.tpl   overrides the base card (adds a badge)
-templates_c/     compiled templates (generated, not committed)
-```
+Requirements: PHP 8.1+, Composer, MySQL or MariaDB, and PHP's `pdo_mysql` extension. Create an empty database, then apply `database/schema.sql` to it. Copy `.env.example` to `.env` and set these values:
 
-## How the child override works
+- `DB_DSN`, `DB_USER`, and `DB_PASSWORD` for that database
+- `APP_BASE_URL` to the canonical HTTPS origin (HTTP `localhost` is allowed for development)
+- `STRIPE_SECRET_KEY` to a Stripe **test** secret key (`sk_test_...`)
+- `STRIPE_WEBHOOK_SECRET` to the signing secret for a Stripe test webhook forwarding to `/stripe-webhook.php`
 
-`index.php` registers two template folders:
+The app loads `.env` for local development; `.env` is ignored by Git. Never commit secrets or place real credentials in the repository. For local Stripe testing, Stripe CLI can forward test events to `http://localhost:8000/stripe-webhook.php`; use the signing secret it prints as `STRIPE_WEBHOOK_SECRET`.
 
-```php
-$smarty->setTemplateDir([
-    __DIR__ . '/../templates/child',
-    __DIR__ . '/../templates/base',
-]);
-```
+The checkout session endpoint rejects non-test Stripe secret keys. The webhook also rejects live-mode events. Use Stripe's documented test card details only. Example catalog prices are sent to Stripe as test amounts; shipping, tax, inventory, fulfillment, and live payments are not implemented.
 
-Smarty searches them in order. If a file exists in `child`, it wins. Otherwise
-Smarty falls back to `base`. Delete `templates/child/snippets/product_card.tpl`
-and reload the page: the badge disappears and the base card is used.
+## Password storage
 
-## Things to try
+Registration requires at least 12 characters and one uppercase letter. Passwords are stored with PHP's `password_hash()` in the MySQL `users.password_hash` column; the original password is never stored. To inspect the stored hash for troubleshooting, use a database client such as phpMyAdmin and view the `users` table's `password_hash` column. A hash cannot be turned back into the original password, and the account page deliberately does not display it.
 
-- Change a product price below 25 and watch the badge appear.
-- Add a `{debug}` tag inside `index.tpl` to see every variable Smarty has.
-- Override `layout.tpl`'s `{block name='header'}` in a child `index.tpl`.
-- Move the product array into a separate `products.php` file.
-# Smarty-Shop
+## Project structure
+
+- `app/`: shared session/database helpers and canonical example catalog
+- `database/schema.sql`: users, rate-limit records, orders, and webhook idempotency schema
+- `public/`: storefront, account routes, checkout session endpoint, Stripe webhook, and styles/scripts
+- `templates/base/` and `templates/child/`: Smarty layout and page templates
+- `templates_c/`: generated compiled templates (not committed)

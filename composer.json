@@ -2,6 +2,8 @@
     "name": "murphy/minishop-smarty",
     "description": "MiniShop rebuilt with Smarty templates (practice project)",
     "require": {
-        "smarty/smarty": "^5.0"
+        "smarty/smarty": "^5.0",
+        "stripe/stripe-php": "^23.1",
+        "symfony/dotenv": "^7.3"
     }
 }

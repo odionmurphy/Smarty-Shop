@@ -4,60 +4,106 @@
     <div id="top"></div>
     <section class="hero page-shell">
         <div class="hero-copy">
-            <span class="eyebrow"><span class="eyebrow-dot"></span> SCHÖN, DASS DU DA BIST</span>
-            <h1>Lieblingsstücke,<br><em>die bleiben.</em></h1>
-            <p>Entdecke sorgfältig ausgewählte Dinge für deinen Alltag. Ehrlich, zeitlos und mit ganz viel Liebe gemacht.</p>
-            <a class="button button-dark" href="#produkte">Jetzt entdecken <span>↓</span></a>
-            <div class="hero-trust"><div class="avatar-stack"><span>J</span><span>M</span><span>L</span></div><span><strong>4,9 / 5</strong> von über 800 glücklichen Kund:innen</span></div>
+            <h1>Hot Picks<br><em>für jeden Tag.</em></h1>
+            <p>Mode, Schuhe und Accessoires: {$products|count} Artikel zum Entdecken. Alle Preise sind Beispiele.</p>
+            <a class="button button-primary" href="#produkte">Jetzt entdecken <span>↓</span></a>
+            <div class="hero-trust"><span><strong>{$products|count} Artikel</strong> · drei Kategorien · Beispielpreise</span></div>
         </div>
-        <div class="hero-art" aria-label="Ausgewählte MiniShop Lieblingsstücke">
-            <img class="hero-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=90" alt="Zeitlose Lieblingsstücke und Mode in natürlichen Farben">
-            <div class="hero-sticker"><span>MADE FOR</span><strong>everyday<br>moments</strong><span class="sticker-sparkle">✳</span></div>
-            <div class="hero-caption"><span>01 / 04</span><span>THE EVERYDAY EDIT</span><span>→</span></div>
+        <div class="hero-art" data-hot-picks="{$hotPickImagesJson|escape:'html'}">
+            <div class="hero-photo">
+                <img class="hero-image" data-hot-pick-image src="{$heroImage.image|escape}" alt="{$heroImage.alt|escape}">
+                <button class="hero-rotation-toggle" type="button" data-hot-pick-toggle aria-label="Bildwechsel pausieren">
+                    <svg class="ui-icon" data-pause-icon viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"></path></svg>
+                    <svg class="ui-icon" data-play-icon viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m8 5 11 7-11 7z"></path></svg>
+                </button>
+            </div>
+            <div class="hero-promo">
+                <span>ShopLaser · Hot Picks</span>
+                <strong>Mode, Schuhe &amp; Accessoires</strong>
+                <a class="button-primary" href="#produkte">Zum Sortiment <span aria-hidden="true">→</span></a>
+            </div>
         </div>
-        <div class="hero-side-note">A LITTLE MORE YOU <span>✳</span></div>
     </section>
 
-    <section class="benefits page-shell" aria-label="Deine Vorteile">
-        <div><span class="benefit-icon">✦</span><span><strong>Sorgfältig ausgewählt</strong><small>Qualität, die du spürst</small></span></div>
-        <div><span class="benefit-icon">↗</span><span><strong>Schnell bei dir</strong><small>Versand in 1–2 Werktagen</small></span></div>
-        <div><span class="benefit-icon">♡</span><span><strong>Mit Liebe verpackt</strong><small>Freude schon beim Auspacken</small></span></div>
-        <div><span class="benefit-icon">✓</span><span><strong>Einfach sicher</strong><small>30 Tage entspannt testen</small></span></div>
+    <section class="benefits page-shell" aria-label="ShopLaser auf einen Blick">
+        <div><span><strong>{$products|count} Artikel</strong><small>Mode · Schuhe · Accessoires</small></span></div>
+        <div><span><strong>Schnell finden</strong><small>Suche nach Name und Kategorie</small></span></div>
+        <div><span><strong>Preise sortieren</strong><small>Von niedrig bis hoch</small></span></div>
+        <div><span><strong>Preise im Blick</strong><small>Beispielpreise, kein Kauf</small></span></div>
     </section>
 
     <section class="products page-shell" id="produkte">
-        <div class="section-heading"><div><span class="eyebrow">FÜR DEINEN ALLTAG</span><h2>Unsere <em>Lieblinge</em></h2><p>Besondere Fundstücke, die jeden Tag ein bisschen schöner machen.</p></div><a class="text-link desktop-only" href="#produkte">Alle Produkte entdecken <span>→</span></a></div>
+        <div class="section-heading"><div><h2>Hot Picks, <em>sortiert</em></h2><p>{$products|count} Artikel aus Mode, Schuhen und Accessoires. Alle Preise sind Beispiele.</p></div><a class="text-link desktop-only" href="#produkte">Alle Artikel <span>→</span></a></div>
         <div class="products-toolbar">
             <div class="filter-tabs" role="group" aria-label="Produkte nach Kategorie filtern">
                 {foreach $categories as $category}
-                    <button type="button" class="filter-tab{if $category@first} active{/if}" data-category="{$category|escape}">{$category|escape}</button>
+                    <button type="button" class="filter-tab{if $category@first} active{/if}" data-category="{$category.value|escape}">{$category.label|escape}</button>
                 {/foreach}
             </div>
-            <label class="sort-control"><span>Sortieren:</span><select id="sort-products" aria-label="Produkte sortieren"><option value="featured">Empfohlen</option><option value="price-asc">Preis aufsteigend</option><option value="price-desc">Preis absteigend</option><option value="rating">Am besten bewertet</option></select></label>
+            <div class="audience-filter">
+                <span>Für wen?</span>
+                <div class="audience-tabs" role="group" aria-label="Produkte nach Zielgruppe filtern">
+                    <button type="button" class="filter-tab audience-tab active" data-audience="all">Alle</button>
+                    <button type="button" class="filter-tab audience-tab" data-audience="men">Herren</button>
+                    <button type="button" class="filter-tab audience-tab" data-audience="women">Damen</button>
+                    <button type="button" class="filter-tab audience-tab" data-audience="kids">Kinder</button>
+                </div>
+            </div>
+            <label class="sort-control"><span>Sortieren:</span><select id="sort-products" aria-label="Artikel sortieren"><option value="featured">Empfohlene Reihenfolge</option><option value="price-asc">Preis: niedrig zuerst</option><option value="price-desc">Preis: hoch zuerst</option><option value="name">Name: A–Z</option></select></label>
         </div>
-        <p class="result-count" id="result-count">{$products|count} Produkte <span>·</span> liebevoll für dich ausgesucht</p>
+        <p class="result-count" id="result-count">{$products|count} Artikel <span>·</span> Beispielpreise</p>
         <div class="product-grid" id="product-grid">
             {foreach $products as $product}
                 {include file='snippets/product_card.tpl' product=$product}
             {foreachelse}
-                <p>Keine Produkte gefunden.</p>
+                <p>Zurzeit sind keine Artikel verfügbar.</p>
             {/foreach}
         </div>
-        <p class="no-results" id="no-results" hidden>Keine Produkte gefunden. Versuch es mit einem anderen Suchbegriff.</p>
-        <div class="more-products"><span>Das war erst der Anfang.</span><a href="#produkte">Mehr Lieblingsstücke kommen bald <span>↗</span></a></div>
+        <p class="no-results" id="no-results" hidden>Kein Treffer. Suche nach Sneaker, Tasche oder einer Kategorie.</p>
+        <div class="more-products"><span>Schon alles gesehen?</span><a href="#service">Zu den Hot Picks <span>↗</span></a></div>
     </section>
 
-    <section class="newsletter page-shell" id="service"><div><span class="eyebrow">POST VON UNS, NUR DAS SCHÖNE</span><h2>Ein bisschen Freude<br>im <em>Postfach.</em></h2><p>Neue Lieblingsstücke, kleine Geschichten und 10 % auf deine erste Bestellung.</p></div><form class="newsletter-form" id="newsletter-form"><label class="sr-only" for="newsletter-email">Deine E-Mail-Adresse</label><input type="email" id="newsletter-email" placeholder="Deine E-Mail-Adresse" required><button type="submit" aria-label="Newsletter abonnieren">Dabei sein <span>→</span></button><small>Mit deiner Anmeldung akzeptierst du unsere Datenschutzhinweise.</small></form><span class="newsletter-flower" aria-hidden="true">✳</span></section>
+    <section class="newsletter page-shell" id="service">
+        <header class="newsletter-heading">
+            <h2>Hot Picks<br><em>im Überblick.</em></h2>
+            <p>Drei Bereiche, {$products|count} Artikel. Es gibt keine Rabatt- oder Cashback-Angebote.</p>
+        </header>
+        <div class="deal-grid">
+            {foreach $newsletterPicks as $pick}
+                <article class="deal-card">
+                    <p class="deal-card-label">{$pick.label|escape}</p>
+                    <img src="{$pick.image|escape}" alt="{$pick.alt|escape}" loading="lazy">
+                    <div class="deal-card-content">
+                        <h3>{$pick.name|escape}</h3>
+                        <ul>
+                            {foreach $pick.features as $feature}
+                                <li>{$feature|escape}</li>
+                            {/foreach}
+                        </ul>
+                        <a class="deal-card-action" href="#produkte" data-category="{$pick.category|escape}">{$pick.action|escape}<span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            {/foreach}
+        </div>
+        <div class="newsletter-signup">
+            <p>Die Newsletter-Anmeldung ist noch nicht aktiv.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <label class="sr-only" for="newsletter-email">E-Mail-Adresse</label>
+                <input type="email" id="newsletter-email" placeholder="E-Mail-Adresse" required>
+                <button type="submit">Eingabe prüfen <span aria-hidden="true">→</span></button>
+                <small role="status" aria-live="polite">Es wird nichts gespeichert oder verschickt.</small>
+            </form>
+        </div>
+    </section>
 {/block}
 
 {block name='footer'}
 <footer class="site-footer">
     <div class="footer-main page-shell">
-        <div class="footer-brand"><a class="logo" href="#top"><span class="logo-mark">m.</span><span>{$shopName|escape}<small>kleine Dinge, große Freude</small></span></a><p>Wir glauben an weniger, aber besser. An Dinge, die bleiben und Tage, die sich besonders anfühlen.</p><div class="social-links"><a href="#service" aria-label="Instagram">ig</a><a href="#service" aria-label="Pinterest">p</a><a href="#service" aria-label="TikTok">tk</a></div></div>
-        <div class="footer-column"><strong>Entdecken</strong><a href="#produkte">Alle Produkte</a><a href="#produkte">Neuheiten</a><a href="#produkte">Bestseller</a><a href="#produkte">Geschenkgutscheine</a></div>
-        <div class="footer-column"><strong>Wir helfen gern</strong><a href="#service">Kontakt</a><a href="#service">Versand & Rückgabe</a><a href="#service">Häufige Fragen</a><a href="#service">Größenberater</a></div>
-        <div class="footer-column"><strong>MiniShop</strong><a href="#service">Unsere Geschichte</a><a href="#service">Nachhaltigkeit</a><a href="#service">Impressum</a><a href="#service">Datenschutz</a></div>
+        <div class="footer-brand"><a class="logo" href="#top"><span class="logo-mark">s.</span><span>{$shopName|escape}<small>Mode · Schuhe · Accessoires</small></span></a><p id="footer-about">ShopLaser zeigt {$products|count} Artikel. Alle Preise sind Beispiele; Kaufabschluss und Versand sind nicht verfügbar.</p></div>
+        <div class="footer-column"><strong>Stöbern</strong><a class="footer-category-link" href="#produkte" data-category="Alle Produkte">Alle Artikel</a><a class="footer-category-link" href="#produkte" data-category="Bekleidung">Mode</a><a class="footer-category-link" href="#produkte" data-category="Schuhe">Schuhe</a><a class="footer-category-link" href="#produkte" data-category="Accessoires">Accessoires</a></div>
+        <div class="footer-column"><strong>ShopLaser</strong><a href="#footer-about">Über ShopLaser</a><a href="#service">Newsletter</a><a href="#shop-info">Shop-Informationen</a></div>
     </div>
-    <div class="footer-bottom page-shell"><span>© {$currentYear} MiniShop. Mit Freude gemacht.</span><span>Versand mit <strong>♡</strong> innerhalb Deutschlands</span><div class="payment-methods"><span>VISA</span><span>PayPal</span><span>KLARNA.</span></div></div>
+    <div class="footer-bottom page-shell"><span>© {$currentYear} {$shopName|escape}</span><span id="shop-info">Beispielpreise · kein Checkout oder Versand · Produktbilder: Unsplash.</span></div>
 </footer>
 {/block}

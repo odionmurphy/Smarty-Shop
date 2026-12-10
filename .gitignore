@@ -1,4 +1,7 @@
 vendor/
+.env
+.env.*
+!.env.example
 templates_c/*
 cache/*
 !templates_c/.gitkeep
