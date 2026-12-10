@@ -1,0 +1,8 @@
+.git
+.vercel
+.playwright-mcp
+.env
+.env.*
+vendor
+templates_c
+cache

@@ -11,12 +11,21 @@ php -S localhost:8000 -t public
 
 Open http://localhost:8000. Browsing and the local cart work without database setup; account and checkout routes require the setup below.
 
+## Deploy on Vercel
+
+The app runs on Vercel's beta Container Runtime using the root `Dockerfile`. Import this repository in Vercel and keep the Container framework preset from `vercel.json`.
+
+Browsing works without database configuration. To enable account registration, persistent login sessions, orders, and Stripe test checkout, configure the environment variables below in Vercel. Set `SESSION_HANDLER=database` there so sessions are shared across container instances; the local `.env.example` uses file sessions for development.
+
+Smarty's compiled templates and cache are written to `/tmp`, which is ephemeral on Vercel. Persistent account and order data must remain in the configured MySQL database.
+
 ## Account and test checkout setup
 
 Requirements: PHP 8.1+, Composer, MySQL or MariaDB, and PHP's `pdo_mysql` extension. Create an empty database, then apply `database/schema.sql` to it. Copy `.env.example` to `.env` and set these values:
 
 - `DB_DSN`, `DB_USER`, and `DB_PASSWORD` for that database
 - `APP_BASE_URL` to the canonical HTTPS origin (HTTP `localhost` is allowed for development)
+- `SESSION_HANDLER=database` to store sessions in MySQL (`files` is suitable for local development)
 - `STRIPE_SECRET_KEY` to a Stripe **test** secret key (`sk_test_...`)
 - `STRIPE_WEBHOOK_SECRET` to the signing secret for a Stripe test webhook forwarding to `/stripe-webhook.php`
 

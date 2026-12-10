@@ -37,3 +37,11 @@ CREATE TABLE stripe_webhook_events (
     received_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (event_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE sessions (
+    session_id VARCHAR(128) NOT NULL,
+    payload MEDIUMBLOB NOT NULL,
+    expires_at BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (session_id),
+    KEY sessions_expires_at (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

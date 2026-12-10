@@ -8,6 +8,112 @@ if (is_file($dotenvFile)) {
     (new \Symfony\Component\Dotenv\Dotenv())->load($dotenvFile);
 }
 
+final class ShopDatabaseSessionHandler implements
+    \SessionHandlerInterface,
+    \SessionUpdateTimestampHandlerInterface
+{
+    private ?PDO $pdo = null;
+
+    public function open(string $path, string $name): bool
+    {
+        $this->pdo = shop_database();
+        return true;
+    }
+
+    public function close(): bool
+    {
+        $this->pdo = null;
+        return true;
+    }
+
+    public function read(string $id): string|false
+    {
+        if ($this->pdo === null) {
+            return false;
+        }
+
+        $statement = $this->pdo->prepare(
+            'SELECT payload FROM sessions WHERE session_id = :session_id AND expires_at > :now',
+        );
+        $statement->execute(['session_id' => $id, 'now' => time()]);
+        $payload = $statement->fetchColumn();
+
+        return $payload === false ? '' : (string) $payload;
+    }
+
+    public function write(string $id, string $data): bool
+    {
+        if ($this->pdo === null) {
+            return false;
+        }
+
+        $statement = $this->pdo->prepare(
+            'INSERT INTO sessions (session_id, payload, expires_at)
+             VALUES (:session_id, :payload, :expires_at)
+             ON DUPLICATE KEY UPDATE payload = VALUES(payload), expires_at = VALUES(expires_at)',
+        );
+
+        return $statement->execute([
+            'session_id' => $id,
+            'payload' => $data,
+            'expires_at' => time() + (int) ini_get('session.gc_maxlifetime'),
+        ]);
+    }
+
+    public function destroy(string $id): bool
+    {
+        if ($this->pdo === null) {
+            return false;
+        }
+
+        $statement = $this->pdo->prepare('DELETE FROM sessions WHERE session_id = :session_id');
+        return $statement->execute(['session_id' => $id]);
+    }
+
+    public function gc(int $max_lifetime): int|false
+    {
+        if ($this->pdo === null) {
+            return false;
+        }
+
+        $statement = $this->pdo->prepare('DELETE FROM sessions WHERE expires_at <= :now');
+        $statement->execute(['now' => time()]);
+
+        return $statement->rowCount();
+    }
+
+    public function validateId(string $id): bool
+    {
+        if ($this->pdo === null) {
+            return false;
+        }
+
+        $statement = $this->pdo->prepare(
+            'SELECT 1 FROM sessions WHERE session_id = :session_id AND expires_at > :now',
+        );
+        $statement->execute(['session_id' => $id, 'now' => time()]);
+
+        return $statement->fetchColumn() !== false;
+    }
+
+    public function updateTimestamp(string $id, string $data): bool
+    {
+        if ($this->pdo === null) {
+            return false;
+        }
+
+        $statement = $this->pdo->prepare(
+            'UPDATE sessions SET expires_at = :expires_at WHERE session_id = :session_id',
+        );
+        $statement->execute([
+            'session_id' => $id,
+            'expires_at' => time() + (int) ini_get('session.gc_maxlifetime'),
+        ]);
+
+        return $statement->rowCount() > 0 || $this->write($id, $data);
+    }
+}
+
 function shop_env(string $name): string
 {
     $value = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name);
@@ -30,6 +136,14 @@ function shop_start_session(): void
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
+
+    $sessionHandler = shop_env('SESSION_HANDLER');
+    if ($sessionHandler === 'database') {
+        session_set_save_handler(new ShopDatabaseSessionHandler(), true);
+    } elseif ($sessionHandler !== '' && $sessionHandler !== 'files') {
+        throw new RuntimeException('SESSION_HANDLER must be either "files" or "database".');
+    }
+
     session_start();
 }
 
@@ -80,12 +194,23 @@ function shop_new_csrf_token(): string
 function shop_create_smarty(): Smarty
 {
     $smarty = new Smarty();
+    $runtimeDirectory = sys_get_temp_dir() . '/shoplaser';
+    $compileDirectory = $runtimeDirectory . '/templates_c';
+    $cacheDirectory = $runtimeDirectory . '/cache';
+    foreach ([$compileDirectory, $cacheDirectory] as $directory) {
+        if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
+            throw new RuntimeException('Unable to create Smarty runtime directory: ' . $directory);
+        }
+        if (!is_writable($directory)) {
+            throw new RuntimeException('Smarty runtime directory is not writable: ' . $directory);
+        }
+    }
     $smarty->setTemplateDir([
         __DIR__ . '/../templates/child',
         __DIR__ . '/../templates/base',
     ]);
-    $smarty->setCompileDir(__DIR__ . '/../templates_c');
-    $smarty->setCacheDir(__DIR__ . '/../cache');
+    $smarty->setCompileDir($compileDirectory);
+    $smarty->setCacheDir($cacheDirectory);
     $smarty->assign('shopName', 'ShopLaser');
     $smarty->assign('currentYear', date('Y'));
     $smarty->assign('currentUserName', $_SESSION['user_name'] ?? null);
