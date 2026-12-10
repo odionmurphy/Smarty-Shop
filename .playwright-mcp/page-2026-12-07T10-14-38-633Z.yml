@@ -1,0 +1,415 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - button "Konto öffnen" [ref=e4] [cursor=pointer]:
+      - generic [ref=e8]: Konto
+    - 'generic "Sprache: Deutsch" [ref=e9]': DE
+  - paragraph [ref=e15]: Entdecke Styles für deinen Alltag
+  - banner [ref=e16]:
+    - link "ShopLaser Startseite" [ref=e17] [cursor=pointer]:
+      - /url: "#top"
+      - generic [ref=e18]: s.
+      - generic [ref=e19]:
+        - text: ShopLaser
+        - generic [ref=e20]: Mode · Schuhe · Accessoires
+    - search [ref=e21]:
+      - generic [ref=e22]: Artikel suchen
+      - searchbox "Artikel suchen" [ref=e23]
+      - button "Suchen" [ref=e24] [cursor=pointer]
+    - button "Warenkorb öffnen" [ref=e29] [cursor=pointer]:
+      - generic [ref=e34]: Warenkorb
+      - generic [ref=e35]: "0"
+  - navigation "Kategorien" [ref=e36]:
+    - generic [ref=e37]:
+      - link "Alle Produkte" [ref=e38] [cursor=pointer]:
+        - /url: "#produkte"
+      - link "Mode" [ref=e39] [cursor=pointer]:
+        - /url: "#produkte"
+      - link "Schuhe" [ref=e40] [cursor=pointer]:
+        - /url: "#produkte"
+      - link "Accessoires" [ref=e41] [cursor=pointer]:
+        - /url: "#produkte"
+      - link "Hot Picks" [ref=e42] [cursor=pointer]:
+        - /url: "#service"
+  - main [ref=e45]:
+    - generic [ref=e46]:
+      - generic [ref=e47]:
+        - heading [level=1] [ref=e48]:
+          - text: Hot Picks
+          - emphasis [ref=e49]: für jeden Tag.
+        - paragraph [ref=e50]: "Mode, Schuhe und Accessoires: 15 Artikel zum Entdecken. Alle Preise sind Beispiele."
+        - link "Jetzt entdecken ↓" [ref=e51] [cursor=pointer]:
+          - /url: "#produkte"
+          - text: Jetzt entdecken
+          - generic [ref=e52]: ↓
+        - generic [ref=e54]:
+          - strong [ref=e55]: 15 Artikel
+          - text: · drei Kategorien · Beispielpreise
+      - generic [ref=e56]:
+        - img "Model in gelbem Zweiteiler" [ref=e57]
+        - generic [ref=e58]:
+          - generic [ref=e59]: SHOPLASER · HOT PICKS
+          - strong [ref=e60]: Mode, Schuhe & Accessoires
+          - link "Zum Sortiment" [ref=e61] [cursor=pointer]:
+            - /url: "#produkte"
+            - text: Zum Sortiment
+            - generic [aria-hidden] [ref=e62]: →
+        - button "Bildwechsel pausieren" [ref=e63] [cursor=pointer]
+    - region "ShopLaser auf einen Blick" [ref=e66]:
+      - generic [ref=e74]:
+        - strong [ref=e75]: 15 Artikel
+        - generic [ref=e76]: Mode · Schuhe · Accessoires
+      - generic [ref=e82]:
+        - strong [ref=e83]: Schnell finden
+        - generic [ref=e84]: Suche nach Name und Kategorie
+      - generic [ref=e92]:
+        - strong [ref=e93]: Preise sortieren
+        - generic [ref=e94]: Von niedrig bis hoch
+      - generic [ref=e100]:
+        - strong [ref=e101]: Preise im Blick
+        - generic [ref=e102]: Beispielpreise, kein Kauf
+    - generic [ref=e103]:
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - heading [level=2] [ref=e106]:
+            - text: Hot Picks,
+            - emphasis [ref=e107]: sortiert
+          - paragraph [ref=e108]: 15 Artikel aus Mode, Schuhen und Accessoires. Alle Preise sind Beispiele.
+        - link "Alle Artikel →" [ref=e109] [cursor=pointer]:
+          - /url: "#produkte"
+      - generic [ref=e110]:
+        - group "Produkte nach Kategorie filtern" [ref=e111]:
+          - button "Alle Produkte" [ref=e112] [cursor=pointer]
+          - button "Mode" [ref=e113] [cursor=pointer]
+          - button "Schuhe" [ref=e114] [cursor=pointer]
+          - button "Accessoires" [ref=e115] [cursor=pointer]
+        - generic [ref=e116]:
+          - generic [ref=e117]: "Sortieren:"
+          - combobox "Artikel sortieren" [ref=e118] [cursor=pointer]:
+            - option "Empfohlene Reihenfolge" [selected]
+            - 'option "Preis: niedrig zuerst"'
+            - 'option "Preis: hoch zuerst"'
+            - 'option "Name: A–Z"'
+      - paragraph [ref=e119]:
+        - strong [ref=e120]: "15"
+        - text: Artikel · Beispielpreise
+      - generic [ref=e121]:
+        - article [ref=e122]:
+          - link "Details zu Handtasche in Weiß öffnen" [ref=e124] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Weiße Handtasche mit kurzen Henkeln" [ref=e125]
+          - generic [ref=e126]:
+            - generic [ref=e127]:
+              - generic [ref=e128]: Accessoires
+              - generic [ref=e129]: Beispielpreis
+            - link "Handtasche in Weiß Handtasche mit kurzen Henkeln und Schulterriemen 24,90 € Beispielpreis" [ref=e130] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Handtasche in Weiß" [level=3] [ref=e131]
+              - paragraph [ref=e132]: Handtasche mit kurzen Henkeln und Schulterriemen
+              - generic [ref=e133]:
+                - generic [ref=e134]: 24,90 €
+                - generic "Beispielpreis" [ref=e136]
+        - article [ref=e137]:
+          - link "Details zu Helle Steppjacke öffnen" [ref=e139] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Person in heller Steppjacke" [ref=e140]
+          - generic [ref=e141]:
+            - generic [ref=e142]:
+              - generic [ref=e143]: Mode
+              - generic [ref=e144]: Beispielpreis
+            - link "Helle Steppjacke Steppjacke mit hohem Kragen und voluminösem Schnitt 59,90 € Beispielpreis" [ref=e145] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Helle Steppjacke" [level=3] [ref=e146]
+              - paragraph [ref=e147]: Steppjacke mit hohem Kragen und voluminösem Schnitt
+              - generic [ref=e148]:
+                - generic [ref=e149]: 59,90 €
+                - generic "Beispielpreis" [ref=e151]
+        - article [ref=e152]:
+          - link "Details zu Strickponcho öffnen" [ref=e154] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Beiger Strickponcho auf hellem Hintergrund" [ref=e155]
+          - generic [ref=e156]:
+            - generic [ref=e157]:
+              - generic [ref=e158]: Mode
+              - generic [ref=e159]: Beispielpreis
+            - link "Strickponcho Gestrickter Poncho mit Fransen am Saum 32,00 € Beispielpreis" [ref=e160] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Strickponcho" [level=3] [ref=e161]
+              - paragraph [ref=e162]: Gestrickter Poncho mit Fransen am Saum
+              - generic [ref=e163]:
+                - generic [ref=e164]: 32,00 €
+                - generic "Beispielpreis" [ref=e166]
+        - article [ref=e167]:
+          - link "Details zu Bunte Sneaker öffnen" [ref=e169] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Bunte Sneaker auf hellem Hintergrund" [ref=e170]
+          - generic [ref=e171]:
+            - generic [ref=e172]:
+              - generic [ref=e173]: Schuhe
+              - generic [ref=e174]: Beispielpreis
+            - link "Bunte Sneaker Sneaker mit weißer Basis und bunten Schnürsenkeln 89,00 € Beispielpreis" [ref=e175] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Bunte Sneaker" [level=3] [ref=e176]
+              - paragraph [ref=e177]: Sneaker mit weißer Basis und bunten Schnürsenkeln
+              - generic [ref=e178]:
+                - generic [ref=e179]: 89,00 €
+                - generic "Beispielpreis" [ref=e181]
+        - article [ref=e182]:
+          - link "Details zu Schwarzer Rucksack öffnen" [ref=e184] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Schwarzer Rucksack vor gelbem Hintergrund" [ref=e185]
+          - generic [ref=e186]:
+            - generic [ref=e187]:
+              - generic [ref=e188]: Accessoires
+              - generic [ref=e189]: Beispielpreis
+            - link "Schwarzer Rucksack Rucksack mit Klappe und Fronttaschen 27,50 € Beispielpreis" [ref=e190] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Schwarzer Rucksack" [level=3] [ref=e191]
+              - paragraph [ref=e192]: Rucksack mit Klappe und Fronttaschen
+              - generic [ref=e193]:
+                - generic [ref=e194]: 27,50 €
+                - generic "Beispielpreis" [ref=e196]
+        - article [ref=e197]:
+          - link "Details zu Graue Mesh-Sneaker öffnen" [ref=e199] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Graue Mesh-Sneaker in der Hand gehalten" [ref=e200]
+          - generic [ref=e201]:
+            - generic [ref=e202]:
+              - generic [ref=e203]: Schuhe
+              - generic [ref=e204]: Beispielpreis
+            - link "Graue Mesh-Sneaker Mesh-Sneaker mit strukturierter Strickoptik 49,90 € Beispielpreis" [ref=e205] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Graue Mesh-Sneaker" [level=3] [ref=e206]
+              - paragraph [ref=e207]: Mesh-Sneaker mit strukturierter Strickoptik
+              - generic [ref=e208]:
+                - generic [ref=e209]: 49,90 €
+                - generic "Beispielpreis" [ref=e211]
+        - article [ref=e212]:
+          - link "Details zu Jeansjacke öffnen" [ref=e214] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Person mit Jeansjacke im Freien" [ref=e215]
+          - generic [ref=e216]:
+            - generic [ref=e217]:
+              - generic [ref=e218]: Mode
+              - generic [ref=e219]: Beispielpreis
+            - link "Jeansjacke Jeansjacke mit Knopfleiste und Brusttaschen 64,00 € Beispielpreis" [ref=e220] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Jeansjacke" [level=3] [ref=e221]
+              - paragraph [ref=e222]: Jeansjacke mit Knopfleiste und Brusttaschen
+              - generic [ref=e223]:
+                - generic [ref=e224]: 64,00 €
+                - generic "Beispielpreis" [ref=e226]
+        - article [ref=e227]:
+          - link "Details zu T-Shirt mit Print öffnen" [ref=e229] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Person in weißem T-Shirt mit dunklem Aufdruck" [ref=e230]
+          - generic [ref=e231]:
+            - generic [ref=e232]:
+              - generic [ref=e233]: Mode
+              - generic [ref=e234]: Beispielpreis
+            - link "T-Shirt mit Print T-Shirt mit dunklem Frontmotiv 29,90 € Beispielpreis" [ref=e235] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "T-Shirt mit Print" [level=3] [ref=e236]
+              - paragraph [ref=e237]: T-Shirt mit dunklem Frontmotiv
+              - generic [ref=e238]:
+                - generic [ref=e239]: 29,90 €
+                - generic "Beispielpreis" [ref=e241]
+        - article [ref=e242]:
+          - link "Details zu Gelber Zweiteiler öffnen" [ref=e244] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Model in gelbem Zweiteiler" [ref=e245]
+          - generic [ref=e246]:
+            - generic [ref=e247]:
+              - generic [ref=e248]: Mode
+              - generic [ref=e249]: Beispielpreis
+            - link "Gelber Zweiteiler Zweiteiler aus kurzem Kapuzenoberteil und Hose 74,90 € Beispielpreis" [ref=e250] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Gelber Zweiteiler" [level=3] [ref=e251]
+              - paragraph [ref=e252]: Zweiteiler aus kurzem Kapuzenoberteil und Hose
+              - generic [ref=e253]:
+                - generic [ref=e254]: 74,90 €
+                - generic "Beispielpreis" [ref=e256]
+        - article [ref=e257]:
+          - link "Details zu Braune Stiefeletten öffnen" [ref=e259] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Braune Stiefeletten auf hellem Hintergrund" [ref=e260]
+          - generic [ref=e261]:
+            - generic [ref=e262]:
+              - generic [ref=e263]: Schuhe
+              - generic [ref=e264]: Beispielpreis
+            - link "Braune Stiefeletten Knöchelhohe Stiefelette mit runder Schuhspitze 22,00 € Beispielpreis" [ref=e265] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Braune Stiefeletten" [level=3] [ref=e266]
+              - paragraph [ref=e267]: Knöchelhohe Stiefelette mit runder Schuhspitze
+              - generic [ref=e268]:
+                - generic [ref=e269]: 22,00 €
+                - generic "Beispielpreis" [ref=e271]
+        - article [ref=e272]:
+          - link "Details zu Schwarze Sonnenbrille öffnen" [ref=e274] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Schwarze Sonnenbrille auf hellem Hintergrund" [ref=e275]
+          - generic [ref=e276]:
+            - generic [ref=e277]:
+              - generic [ref=e278]: Accessoires
+              - generic [ref=e279]: Beispielpreis
+            - link "Schwarze Sonnenbrille Sonnenbrille mit markanter Fassung und dunklen Gläsern 34,90 € Beispielpreis" [ref=e280] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Schwarze Sonnenbrille" [level=3] [ref=e281]
+              - paragraph [ref=e282]: Sonnenbrille mit markanter Fassung und dunklen Gläsern
+              - generic [ref=e283]:
+                - generic [ref=e284]: 34,90 €
+                - generic "Beispielpreis" [ref=e286]
+        - article [ref=e287]:
+          - link "Details zu Schwarze Umhängetasche öffnen" [ref=e289] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Schwarze Umhängetasche vor weißem Hintergrund" [ref=e290]
+          - generic [ref=e291]:
+            - generic [ref=e292]:
+              - generic [ref=e293]: Accessoires
+              - generic [ref=e294]: Beispielpreis
+            - link "Schwarze Umhängetasche Kompakte Umhängetasche mit schmalem Riemen 38,00 € Beispielpreis" [ref=e295] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Schwarze Umhängetasche" [level=3] [ref=e296]
+              - paragraph [ref=e297]: Kompakte Umhängetasche mit schmalem Riemen
+              - generic [ref=e298]:
+                - generic [ref=e299]: 38,00 €
+                - generic "Beispielpreis" [ref=e301]
+        - article [ref=e302]:
+          - link "Details zu Goldfarbene Kette öffnen" [ref=e304] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Goldfarbene Kette auf dunklem Hintergrund" [ref=e305]
+          - generic [ref=e306]:
+            - generic [ref=e307]:
+              - generic [ref=e308]: Accessoires
+              - generic [ref=e309]: Beispielpreis
+            - link "Goldfarbene Kette Gliederkette mit breiten, ineinandergreifenden Elementen 44,90 € Beispielpreis" [ref=e310] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Goldfarbene Kette" [level=3] [ref=e311]
+              - paragraph [ref=e312]: Gliederkette mit breiten, ineinandergreifenden Elementen
+              - generic [ref=e313]:
+                - generic [ref=e314]: 44,90 €
+                - generic "Beispielpreis" [ref=e316]
+        - article [ref=e317]:
+          - link "Details zu Rote Umhängetasche öffnen" [ref=e319] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Rote Handtasche mit Schulterriemen" [ref=e320]
+          - generic [ref=e321]:
+            - generic [ref=e322]:
+              - generic [ref=e323]: Accessoires
+              - generic [ref=e324]: Beispielpreis
+            - link "Rote Umhängetasche Handtasche mit kurzem Griff, Schulterriemen und Zierbeschlag 79,00 € Beispielpreis" [ref=e325] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Rote Umhängetasche" [level=3] [ref=e326]
+              - paragraph [ref=e327]: Handtasche mit kurzem Griff, Schulterriemen und Zierbeschlag
+              - generic [ref=e328]:
+                - generic [ref=e329]: 79,00 €
+                - generic "Beispielpreis" [ref=e331]
+        - article [ref=e332]:
+          - link "Details zu Goldfarbene Ringe öffnen" [ref=e334] [cursor=pointer]:
+            - /url: "#product-dialog"
+            - img "Goldfarbene Ringe auf hellem Hintergrund" [ref=e335]
+          - generic [ref=e336]:
+            - generic [ref=e337]:
+              - generic [ref=e338]: Accessoires
+              - generic [ref=e339]: Beispielpreis
+            - link "Goldfarbene Ringe Mehrere Ringe mit glatter und geflochtener Optik 36,00 € Beispielpreis" [ref=e340] [cursor=pointer]:
+              - /url: "#product-dialog"
+              - heading "Goldfarbene Ringe" [level=3] [ref=e341]
+              - paragraph [ref=e342]: Mehrere Ringe mit glatter und geflochtener Optik
+              - generic [ref=e343]:
+                - generic [ref=e344]: 36,00 €
+                - generic "Beispielpreis" [ref=e346]
+      - generic [ref=e347]:
+        - generic [ref=e348]: Schon alles gesehen?
+        - link "Zu den Hot Picks ↗" [ref=e349] [cursor=pointer]:
+          - /url: "#service"
+    - generic [ref=e350]:
+      - generic [ref=e351]:
+        - heading [level=2] [ref=e352]:
+          - text: Hot Picks
+          - emphasis [ref=e353]: im Überblick.
+        - paragraph [ref=e354]: Drei Bereiche, 15 Artikel. Es gibt keine Rabatt- oder Cashback-Angebote.
+      - generic [ref=e355]:
+        - article [ref=e356]:
+          - paragraph [ref=e357]: Mode
+          - img "Person mit Jeansjacke im Freien" [ref=e358]
+          - generic [ref=e359]:
+            - heading "Jeansjacke" [level=3] [ref=e360]
+            - list [ref=e361]:
+              - listitem [ref=e362]: Steppjacke · Strickponcho · Jeansjacke
+              - listitem [ref=e363]: T-Shirt mit Print · Zweiteiler
+            - link "Mode ansehen" [ref=e364] [cursor=pointer]:
+              - /url: "#produkte"
+              - text: Mode ansehen
+              - generic [aria-hidden] [ref=e365]: →
+        - article [ref=e366]:
+          - paragraph [ref=e367]: Schuhe
+          - img "Bunte Sneaker auf hellem Hintergrund" [ref=e368]
+          - generic [ref=e369]:
+            - heading "Bunte Sneaker" [level=3] [ref=e370]
+            - list [ref=e371]:
+              - listitem [ref=e372]: Bunte · graue Sneaker
+              - listitem [ref=e373]: Braune Stiefeletten
+            - link "Schuhe ansehen" [ref=e374] [cursor=pointer]:
+              - /url: "#produkte"
+              - text: Schuhe ansehen
+              - generic [aria-hidden] [ref=e375]: →
+        - article [ref=e376]:
+          - paragraph [ref=e377]: Accessoires
+          - img "Weiße Handtasche mit kurzen Henkeln" [ref=e378]
+          - generic [ref=e379]:
+            - heading "Handtasche in Weiß" [level=3] [ref=e380]
+            - list [ref=e381]:
+              - listitem [ref=e382]: Handtasche · Rucksack · Umhängetasche
+              - listitem [ref=e383]: Sonnenbrille · Kette · Ringe
+            - link "Accessoires ansehen" [ref=e384] [cursor=pointer]:
+              - /url: "#produkte"
+              - text: Accessoires ansehen
+              - generic [aria-hidden] [ref=e385]: →
+      - generic [ref=e386]:
+        - paragraph [ref=e387]: Die Newsletter-Anmeldung ist noch nicht aktiv.
+        - generic [ref=e388]:
+          - generic [ref=e389]: E-Mail-Adresse
+          - textbox "E-Mail-Adresse" [ref=e390]
+          - button "Eingabe prüfen" [ref=e391] [cursor=pointer]: Eingabe prüfen →
+          - status [ref=e392]: Es wird nichts gespeichert oder verschickt.
+  - contentinfo [ref=e393]:
+    - generic [ref=e394]:
+      - generic [ref=e395]:
+        - link "s. ShopLaser Mode · Schuhe · Accessoires" [ref=e396] [cursor=pointer]:
+          - /url: "#top"
+          - generic [ref=e397]: s.
+          - generic [ref=e398]:
+            - text: ShopLaser
+            - generic [ref=e399]: Mode · Schuhe · Accessoires
+        - paragraph [ref=e400]: ShopLaser zeigt 15 Artikel. Alle Preise sind Beispiele; Kaufabschluss und Versand sind nicht verfügbar.
+      - generic [ref=e401]:
+        - strong [ref=e402]: Stöbern
+        - link "Alle Artikel" [ref=e403] [cursor=pointer]:
+          - /url: "#produkte"
+        - link "Mode" [ref=e404] [cursor=pointer]:
+          - /url: "#produkte"
+        - link "Schuhe" [ref=e405] [cursor=pointer]:
+          - /url: "#produkte"
+        - link "Accessoires" [ref=e406] [cursor=pointer]:
+          - /url: "#produkte"
+      - generic [ref=e407]:
+        - strong [ref=e408]: ShopLaser
+        - link "Über ShopLaser" [ref=e409] [cursor=pointer]:
+          - /url: "#footer-about"
+        - link "Newsletter" [ref=e410] [cursor=pointer]:
+          - /url: "#service"
+        - link "Shop-Informationen" [ref=e411] [cursor=pointer]:
+          - /url: "#shop-info"
+    - generic [ref=e412]:
+      - generic [ref=e413]: © 2026 ShopLaser
+      - generic [ref=e414]: "Beispielpreise · kein Checkout oder Versand · Produktbilder: Unsplash."
+  - dialog [aria-hidden] [ref=e415]:
+    - generic [ref=e416]:
+      - generic [ref=e417]:
+        - text: SHOPLASER
+        - heading [level=2] [ref=e418]: Warenkorb (0)
+      - button [ref=e419] [cursor=pointer]
+    - generic [ref=e423]:
+      - heading [level=3] [ref=e428]: Hier ist noch nichts drin.
+      - paragraph [ref=e429]: Stöbere durch die Auswahl und leg etwas in den Warenkorb.
+      - button [ref=e430] [cursor=pointer]: Weiter stöbern

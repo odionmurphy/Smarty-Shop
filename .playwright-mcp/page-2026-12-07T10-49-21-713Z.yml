@@ -1,0 +1,55 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "ShopLaser Startseite" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e4]: s.
+      - generic [ref=e5]:
+        - text: ShopLaser
+        - generic [ref=e6]: Mode · Schuhe · Accessoires
+    - link "Weiter einkaufen" [ref=e7] [cursor=pointer]:
+      - /url: /
+      - text: Weiter einkaufen →
+  - main [ref=e8]:
+    - generic [ref=e10]:
+      - heading "Konto erstellen" [level=1] [ref=e11]
+      - paragraph [ref=e12]: Erstelle ein Konto für deinen Checkout.
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - generic [ref=e15]: Name
+          - textbox "Name" [ref=e16]
+        - generic [ref=e17]:
+          - generic [ref=e18]: E-Mail-Adresse
+          - textbox "E-Mail-Adresse" [ref=e19]
+        - generic [ref=e20]:
+          - generic [ref=e21]: Passwort
+          - generic [ref=e22]:
+            - textbox "Passwort" [ref=e23]
+            - button "Anzeigen" [ref=e24] [cursor=pointer]
+          - generic [ref=e25]: Mindestens 12 Zeichen und ein Großbuchstabe; höchstens 72 Bytes.
+        - generic [ref=e26]:
+          - generic [ref=e27]: Passwort wiederholen
+          - generic [ref=e28]:
+            - textbox "Passwort wiederholen" [ref=e29]
+            - button "Anzeigen" [ref=e30] [cursor=pointer]
+        - button "Konto erstellen" [ref=e31] [cursor=pointer]:
+          - text: Konto erstellen
+          - generic [aria-hidden] [ref=e32]: →
+      - paragraph [ref=e33]:
+        - text: Schon registriert?
+        - link "Jetzt anmelden" [ref=e34] [cursor=pointer]:
+          - /url: /account.php?mode=login&next=index.php
+      - paragraph [ref=e35]: Gespeichert wird ein Passwort-Hash, kein lesbares Passwort. Den Speicherort findest du in der README. Zahlungen laufen über Stripe im Testmodus.
+  - contentinfo [ref=e36]:
+    - generic [ref=e37]: © 2026 ShopLaser
+    - link "Zum Sortiment" [ref=e38] [cursor=pointer]:
+      - /url: /
+  - dialog [aria-hidden] [ref=e39]:
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - text: SHOPLASER
+        - heading [level=2] [ref=e42]: Warenkorb (0)
+      - button [ref=e43] [cursor=pointer]
+    - generic [ref=e47]:
+      - heading [level=3] [ref=e52]: Hier ist noch nichts drin.
+      - paragraph [ref=e53]: Stöbere durch die Auswahl und leg etwas in den Warenkorb.
+      - button [ref=e54] [cursor=pointer]: Weiter stöbern
