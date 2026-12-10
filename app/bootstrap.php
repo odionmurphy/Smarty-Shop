@@ -132,7 +132,8 @@ function shop_start_session(): void
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
-        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https',
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
@@ -160,7 +161,10 @@ function shop_database(): PDO
         throw new RuntimeException('Die MySQL-Verbindung ist noch nicht konfiguriert.');
     }
 
-    return new PDO($dsn, $username, $password, [
+    $sslCa = shop_env('DB_SSL_CA');
+    $tls = $sslCa !== '' ? [PDO::MYSQL_ATTR_SSL_CA => $sslCa] : [];
+
+    return new PDO($dsn, $username, $password, $tls + [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
